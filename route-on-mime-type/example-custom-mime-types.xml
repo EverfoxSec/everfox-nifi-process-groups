@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mime-info>
+    <mime-type type="application/example-manifest-package+zip">
+        <magic priority="90">
+            <match value="PK\003\004" type="string" offset="0">
+                <match value="example-manifest.xml" type="string" offset="0:100" />
+            </match>
+        </magic>
+        <sub-class-of type="application/zip"/>
+    </mime-type>
+</mime-info>
