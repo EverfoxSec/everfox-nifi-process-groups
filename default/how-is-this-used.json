@@ -3,9 +3,9 @@
   "flow" : {
     "createdTimestamp" : 1758290181621,
     "description" : "",
-    "identifier" : "how-is-this-used",
+    "identifier" : "route-on-mime-type",
     "lastModifiedTimestamp" : 1758290181621,
-    "name" : "how-is-this-used",
+    "name" : "route-on-mime-type",
     "versionCount" : 0
   },
   "flowContents" : {
@@ -580,8 +580,8 @@
   },
   "parameterProviders" : { },
   "snapshotMetadata" : {
-    "author" : "rwood",
-    "flowIdentifier" : "how-is-this-used",
+    "author" : "rwood@everfox.com",
+    "flowIdentifier" : "route-on-mime-type",
     "timestamp" : 1758290182311
   }
 }
