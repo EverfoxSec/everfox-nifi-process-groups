@@ -17,7 +17,7 @@
       "bends" : [ ],
       "componentType" : "CONNECTION",
       "destination" : {
-        "comments" : "Add the attributes \"archive-mime-types\" and \"unstructured-mime-types\" to the flow. These attributes are created from the parameters of the same name from the \"mime-types\" parameter context.",
+        "comments" : "Add the \"*-mime-types\" attributes to the flow. These attributes are created from the parameters of the same name from the \"mime-types\" parameter context.",
         "groupId" : "flow-contents-group",
         "id" : "b1ffd27f-0e5c-3477-8dd8-4bfb26f1a253",
         "name" : "SetMimeTypeAttributes",
@@ -64,7 +64,7 @@
       "prioritizers" : [ ],
       "selectedRelationships" : [ "success" ],
       "source" : {
-        "comments" : "Add the attributes \"archive-mime-types\" and \"unstructured-mime-types\" to the flow. These attributes are created from the parameters of the same name from the \"mime-types\" parameter context.",
+        "comments" : "Add the \"*-mime-types\" attributes to the flow. These attributes are created from the parameters of the same name from the \"mime-types\" parameter context.",
         "groupId" : "flow-contents-group",
         "id" : "b1ffd27f-0e5c-3477-8dd8-4bfb26f1a253",
         "name" : "SetMimeTypeAttributes",
@@ -346,8 +346,9 @@
         "y" : -88.0
       },
       "properties" : {
-        "config-strategy" : "Preset",
-        "use-filename-in-detection" : "true"
+        "config-strategy" : "Merge",
+        "use-filename-in-detection" : "true",
+        "Custom MIME Configuration" : "#{custom-mime-type-definitions}"
       },
       "propertyDescriptors" : {
         "config-strategy" : {
@@ -499,8 +500,8 @@
       "properties" : {
         "Routing Strategy" : "Route to Property name",
         "Unstructured" : "${mime.type:matches('(${unstructured-mime-types})')}",
-        "Archives" : "${mime.type:matches('(${archive-mime-types})')}",
-        "Structured" : "${mime.type:matches('(${structured-mime-types})')}"
+        "Structured" : "${mime.type:matches('(${structured-mime-types})')}",
+        "Archives" : "${mime.type:matches('(${archive-mime-types})')}"
       },
       "propertyDescriptors" : {
         "Routing Strategy" : {
@@ -517,18 +518,18 @@
           "name" : "Unstructured",
           "sensitive" : false
         },
-        "Archives" : {
-          "displayName" : "Archives",
-          "dynamic" : true,
-          "identifiesControllerService" : false,
-          "name" : "Archives",
-          "sensitive" : false
-        },
         "Structured" : {
           "displayName" : "Structured",
           "dynamic" : true,
           "identifiesControllerService" : false,
           "name" : "Structured",
+          "sensitive" : false
+        },
+        "Archives" : {
+          "displayName" : "Archives",
+          "dynamic" : true,
+          "identifiesControllerService" : false,
+          "name" : "Archives",
           "sensitive" : false
         }
       },
@@ -554,25 +555,24 @@
       "inheritedParameterContexts" : [ ],
       "name" : "mime-types",
       "parameters" : [ {
-        "description" : "List of mime types that match archives that should be processed; one mime type per line.\nNote this should be limited to mime types supported by the UnpackContents processor.",
+        "description" : "List of mime types that match archives that may contain just a document and a manifest; one mime type per line.\nNote this is limited to mime types supported by the UnpackContents processor.",
         "name" : "archive-mime-types",
         "provided" : false,
-        "sensitive" : false,
-        "value" : "application/zip"
+        "sensitive" : false
       }, {
         "description" : "Location of configuration file containing custom mime-type definitions.",
         "name" : "custom-mime-type-definitions",
+        "provided" : false,
+        "sensitive" : false,
+        "value" : ""
+      }, {
+        "description" : "List of mime types that match structured files to continue processing; one mime type per line.",
+        "name" : "structured-mime-types",
         "provided" : false,
         "sensitive" : false
       }, {
         "description" : "List of mime types that match unstructured files (like Microsoft Office documents) to continue processing; one mime type per line.",
         "name" : "unstructured-mime-types",
-        "provided" : false,
-        "sensitive" : false,
-        "value" : "application/pdf\napplication/vnd.openxmlformats-officedocument.wordprocessingml.document"
-      }, {
-        "description" : "List of mime types that match structured files to continue processing; one mime type per line.",
-        "name" : "structured-mime-types",
         "provided" : false,
         "sensitive" : false
       } ]
@@ -580,8 +580,8 @@
   },
   "parameterProviders" : { },
   "snapshotMetadata" : {
-    "author" : "rwood@everfox.com",
+    "author" : "rwood",
     "flowIdentifier" : "route-on-mime-type",
-    "timestamp" : 1758290182311
+    "timestamp" : 1758311430272
   }
 }
