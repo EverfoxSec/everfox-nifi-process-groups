@@ -61,3 +61,6 @@ If routing files with this definition as "structured" files, the MIME type `appl
 ```
 
 Note that using such matching for ZIP archive contents means the file name being matched must be the first file added to the archive.
+
+## Support and Warranty
+This software is provided "as is" under the Apache 2.0 License without warranty of any kind. This is a community contribution and is not officially supported by Everfox. For questions, please open a GitHub issue.
