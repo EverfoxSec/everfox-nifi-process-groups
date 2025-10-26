@@ -7,13 +7,13 @@ This Process Group is designed to route data to systems capable of handling "str
 This Process Group has four parameters in the Parameter Context `mime-types`:
 
 `archive-mime-types`
-: MIME types that match archives that may be need additional processing to determine how to route. This parameter is a list of MIME types with one MIME type per line. This should be limited to MIME types that can be decompressed and/or unpacked by Nifi.
+: MIME types that match archives that may be need additional processing to determine how to route. This parameter is a list of MIME types with one MIME type per line. This should be limited to MIME types that can be decompressed and/or unpacked by Nifi. The plus sign (`+`) in mime types must be preceded with a backslash (`\`) to be matched.
 
 `structured-mime-types`
-: MIME types that match known types of structured data. This parameter is a list of MIME types with one MIME type per line.
+: MIME types that match known types of structured data. This parameter is a list of MIME types with one MIME type per line. The plus sign (`+`) in mime types must be preceded with a backslash (`\`) to be matched.
 
 `unstructured-mime-types`
-: MIME types that match known types of unstructured data. This parameter is a list of MIME types with one MIME type per line.
+: MIME types that match known types of unstructured data. This parameter is a list of MIME types with one MIME type per line. The plus sign (`+`) in mime types must be preceded with a backslash (`\`) to be matched.
 
 `custom-mime-type-definitions`
 : A path to a [Tika](https://tika.apache.org)-compatible list of custom MIME types used to route data. This process group will add this MIME types in this parameter to the default MIME types supported by Nifi.
