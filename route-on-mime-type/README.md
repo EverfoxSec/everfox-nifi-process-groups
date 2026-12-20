@@ -77,7 +77,7 @@ Resolving `latest` queries Docker Hub with Python's default (strict) certificate
 
 Extra arguments are passed to `pytest`, e.g. `run-tests.sh 2.5.0 -k unescaped-plus`. To run against an existing NiFi instead, set `NIFI_URL`, `NIFI_USERNAME`, and `NIFI_PASSWORD` and run `pytest` in `tests`. That instance must not already have a `mime-types` parameter context, and it must be able to read the input and custom MIME type files (see `tests/conftest.py`).
 
-The [GitHub Action](../.github/workflows/route-on-mime-type.yml) runs the suite against NiFi 2.5.0 and the latest 2.x release, with both Podman and Docker, on every change to this directory and once a week.
+The [GitHub Action](../.github/workflows/route-on-mime-type.yml) runs the suite against NiFi 2.5.0 and the latest 2.x release, with both Podman and Docker, on pull requests and on pushes to `main` and `release*` branches that change this directory, and once a week.
 
 Known issue: when `custom-mime-type-definitions` is empty, `IdentifyMimeType` is invalid because its `Merge` configuration strategy requires a custom MIME configuration. The `no-custom-definitions` test scenario is marked as an expected failure until this is fixed.
 

@@ -2,6 +2,10 @@ name: route-on-mime-type tests
 
 on:
   push:
+    branches:
+      - main
+      - "release*" # e.g. release-1.0
+      - "release*/**" # e.g. release/1.0
     paths:
       - "route-on-mime-type/**"
       - ".github/workflows/route-on-mime-type.yml"
