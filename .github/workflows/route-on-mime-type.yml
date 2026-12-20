@@ -1,0 +1,100 @@
+name: route-on-mime-type tests
+
+on:
+  push:
+    paths:
+      - "route-on-mime-type/**"
+      - ".github/workflows/route-on-mime-type.yml"
+  pull_request:
+    paths:
+      - "route-on-mime-type/**"
+      - ".github/workflows/route-on-mime-type.yml"
+  schedule:
+    - cron: "17 6 * * 1" # weekly, to catch new NiFi 2.x releases
+  workflow_dispatch:
+    inputs:
+      nifi-version:
+        description: "NiFi version(s) to test"
+        type: choice
+        options: [both, "2.5.0", latest]
+        default: both
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: route-on-mime-type/tests
+
+jobs:
+  static:
+    name: Flow definition checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: pytest -p no:cacheprovider test_flow_definition.py
+
+  plan:
+    name: Resolve NiFi versions
+    runs-on: ubuntu-latest
+    outputs:
+      versions: ${{ steps.resolve.outputs.versions }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - id: resolve
+        env:
+          SELECTOR: ${{ github.event.inputs.nifi-version || 'both' }}
+        run: |
+          case "$SELECTOR" in
+            both) selectors="2.5.0 latest" ;;
+            *) selectors="$SELECTOR" ;;
+          esac
+          versions=$(for s in $selectors; do python resolve_nifi_version.py "$s"; done | sort -u | jq -R . | jq -sc .)
+          echo "Resolved NiFi versions: $versions"
+          echo "versions=$versions" >> "$GITHUB_OUTPUT"
+
+  e2e:
+    name: NiFi ${{ matrix.nifi }} (${{ matrix.engine }})
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        nifi: ${{ fromJSON(needs.plan.outputs.versions) }}
+        engine: [podman, docker]
+    env:
+      CONTAINER_ENGINE: ${{ matrix.engine }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Start NiFi
+        run: |
+          ${{ matrix.engine }} --version
+          ./nifi-container.sh start "${{ matrix.nifi }}"
+      - name: Run tests
+        run: pytest -p no:cacheprovider -rxXs --junitxml="results-${{ matrix.nifi }}-${{ matrix.engine }}.xml"
+      - name: Collect NiFi logs
+        if: always()
+        run: ./nifi-container.sh collect-logs "logs-${{ matrix.nifi }}-${{ matrix.engine }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results-${{ matrix.nifi }}-${{ matrix.engine }}
+          path: |
+            route-on-mime-type/tests/results-*.xml
+            route-on-mime-type/tests/logs-*/
+          if-no-files-found: warn
+      - name: Stop NiFi
+        if: always()
+        run: ./nifi-container.sh stop
