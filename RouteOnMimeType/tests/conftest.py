@@ -1,6 +1,6 @@
 # Copyright 2025 Everfox
 # Licensed under the Apache License, Version 2.0 (see LICENSE.txt)
-"""pytest fixtures: import route-on-mime-type into a running NiFi and drive it.
+"""pytest fixtures: import RouteOnMimeType into a running NiFi and drive it.
 
 Environment:
   NIFI_URL               default https://localhost:8443
@@ -24,7 +24,7 @@ from nifi_client import CLIENT_ID, NiFiClient, NiFiError, wait_until
 
 TESTS_DIR = Path(__file__).resolve().parent
 PG_DIR = TESTS_DIR.parent
-FLOW_FILE = PG_DIR / "route-on-mime-type.json"
+FLOW_FILE = PG_DIR / "RouteOnMimeType.json"
 PARAMETER_CONTEXT = "mime-types"
 INPUT_PORT = "Data"
 OUTPUT_PORTS = ("Archived Data", "Structured Data", "Unstructured Data", "Unhandled Data Types")
@@ -53,7 +53,7 @@ class RoutingResult:
 
 
 class Harness:
-    """Root-canvas harness: ListFile -> FetchFile -> [route-on-mime-type] -> 4 stopped sinks."""
+    """Root-canvas harness: ListFile -> FetchFile -> [RouteOnMimeType] -> 4 stopped sinks."""
 
     def __init__(self, client: NiFiClient, input_files: list[str]):
         self.client = client
@@ -68,7 +68,7 @@ class Harness:
                 f"NiFi at {NIFI_URL} already has a '{PARAMETER_CONTEXT}' parameter context; the import would reuse "
                 "it and the tests would overwrite and delete it. Use a dedicated NiFi instance.")
         self.created_processors: list[str] = []
-        self.pg_id = client.upload_process_group(self.root, FLOW_FILE, "route-on-mime-type (under test)")["id"]
+        self.pg_id = client.upload_process_group(self.root, FLOW_FILE, "RouteOnMimeType (under test)")["id"]
         self.param_ctx_id = client.parameter_context_by_name(PARAMETER_CONTEXT)["id"]
 
         std = "org.apache.nifi.processors.standard."

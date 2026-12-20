@@ -1,4 +1,4 @@
-name: route-on-mime-type tests
+name: RouteOnMimeType tests
 
 on:
   push:
@@ -7,12 +7,12 @@ on:
       - "release*" # e.g. release-1.0
       - "release*/**" # e.g. release/1.0
     paths:
-      - "route-on-mime-type/**"
-      - ".github/workflows/route-on-mime-type.yml"
+      - "RouteOnMimeType/**"
+      - ".github/workflows/RouteOnMimeType.yml"
   pull_request:
     paths:
-      - "route-on-mime-type/**"
-      - ".github/workflows/route-on-mime-type.yml"
+      - "RouteOnMimeType/**"
+      - ".github/workflows/RouteOnMimeType.yml"
   schedule:
     - cron: "17 6 * * 1" # weekly, to catch new NiFi 2.x releases
   workflow_dispatch:
@@ -28,7 +28,7 @@ permissions:
 
 defaults:
   run:
-    working-directory: route-on-mime-type/tests
+    working-directory: RouteOnMimeType/tests
 
 jobs:
   static:
@@ -96,8 +96,8 @@ jobs:
         with:
           name: results-${{ matrix.nifi }}-${{ matrix.engine }}
           path: |
-            route-on-mime-type/tests/results-*.xml
-            route-on-mime-type/tests/logs-*/
+            RouteOnMimeType/tests/results-*.xml
+            RouteOnMimeType/tests/logs-*/
           if-no-files-found: warn
       - name: Stop NiFi
         if: always()

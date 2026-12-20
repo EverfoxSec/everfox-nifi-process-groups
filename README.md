@@ -1,11 +1,11 @@
 # everfox-nifi-process-groups
-[![route-on-mime-type tests](https://github.com/EverfoxSec/everfox-nifi-process-groups/actions/workflows/route-on-mime-type.yml/badge.svg)](https://github.com/EverfoxSec/everfox-nifi-process-groups/actions/workflows/route-on-mime-type.yml)
+[![RouteOnMimeType tests](https://github.com/EverfoxSec/everfox-nifi-process-groups/actions/workflows/RouteOnMimeType.yml/badge.svg)](https://github.com/EverfoxSec/everfox-nifi-process-groups/actions/workflows/RouteOnMimeType.yml)
 
 Nifi Process Groups from Everfox
 
 ## Process Groups
 
-[route-on-mime-type](route-on-mime-type)
+[RouteOnMimeType](RouteOnMimeType)
 : Data router that routes data to one of four outputs based on the MIME type of the data. This router can use custom MIME type definitions for routing decisions.
 
 ## Support and Warranty

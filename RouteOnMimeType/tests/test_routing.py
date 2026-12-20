@@ -1,6 +1,6 @@
 # Copyright 2025 Everfox
 # Licensed under the Apache License, Version 2.0 (see LICENSE.txt)
-"""End-to-end routing tests for route-on-mime-type against a live NiFi."""
+"""End-to-end routing tests for RouteOnMimeType against a live NiFi."""
 from __future__ import annotations
 
 import json
