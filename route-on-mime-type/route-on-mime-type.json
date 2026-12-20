@@ -560,11 +560,11 @@
         "provided" : false,
         "sensitive" : false
       }, {
-        "description" : "Location of configuration file containing custom mime-type definitions.",
+        "description" : "Path or URL of a Tika configuration file containing custom mime-type definitions, or the inline XML of such a configuration. Must not be blank; the default <mime-info/> adds no custom mime types.",
         "name" : "custom-mime-type-definitions",
         "provided" : false,
         "sensitive" : false,
-        "value" : ""
+        "value" : "<mime-info/>"
       }, {
         "description" : "List of mime types that match structured files to continue processing; one mime type per line.",
         "name" : "structured-mime-types",

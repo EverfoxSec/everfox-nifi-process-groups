@@ -16,7 +16,7 @@ This Process Group has four parameters in the Parameter Context `mime-types`:
 : MIME types that match known types of unstructured data. This parameter is a list of MIME types with one MIME type per line. The plus sign (`+`) in mime types must be preceded with a backslash (`\`) to be matched.
 
 `custom-mime-type-definitions`
-: A path to a [Tika](https://tika.apache.org)-compatible list of custom MIME types used to route data. This process group will add this MIME types in this parameter to the default MIME types supported by Nifi.
+: A path or URL to a [Tika](https://tika.apache.org)-compatible list of custom MIME types used to route data, or the XML of such a list. This process group will add the MIME types in this list to the default MIME types supported by Nifi. The default value, `<mime-info/>`, is an empty list, so only Nifi's default MIME types are used. This parameter must not be blank: an empty value makes the `IdentifyMimeType` processor invalid. To stop using custom MIME types, set it back to `<mime-info/>`.
 
 ## Input Ports
 This Process Group has one input `Data`.
@@ -78,8 +78,6 @@ Resolving `latest` queries Docker Hub with Python's default (strict) certificate
 Extra arguments are passed to `pytest`, e.g. `run-tests.sh 2.5.0 -k unescaped-plus`. To run against an existing NiFi instead, set `NIFI_URL`, `NIFI_USERNAME`, and `NIFI_PASSWORD` and run `pytest` in `tests`. That instance must not already have a `mime-types` parameter context, and it must be able to read the input and custom MIME type files (see `tests/conftest.py`).
 
 The [GitHub Action](../.github/workflows/route-on-mime-type.yml) runs the suite against NiFi 2.5.0 and the latest 2.x release, with both Podman and Docker, on pull requests and on pushes to `main` and `release*` branches that change this directory, and once a week.
-
-Known issue: when `custom-mime-type-definitions` is empty, `IdentifyMimeType` is invalid because its `Merge` configuration strategy requires a custom MIME configuration. The `no-custom-definitions` test scenario is marked as an expected failure until this is fixed.
 
 ## Support and Warranty
 This software is provided "as is" under the Apache 2.0 License without warranty of any kind. This is a community contribution and is not officially supported by Everfox. For questions, please open a GitHub issue.

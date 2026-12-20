@@ -64,6 +64,13 @@ def test_identify_uses_custom_definitions_parameter(contents):
     assert props["config-strategy"] == "Merge"
 
 
+def test_custom_definitions_default_is_not_blank(flow):
+    # IdentifyMimeType's Merge strategy rejects a blank Custom MIME Configuration (issue #2).
+    param = next(p for p in flow["parameterContexts"]["mime-types"]["parameters"]
+                 if p["name"] == "custom-mime-type-definitions")
+    assert param["value"] == "<mime-info/>"
+
+
 def test_only_apache_nifi_bundles(contents):
     assert {p["bundle"]["group"] for p in contents["processors"]} == {"org.apache.nifi"}
     assert not contents.get("controllerServices")

@@ -3,9 +3,11 @@
 """End-to-end routing tests for route-on-mime-type against a live NiFi."""
 from __future__ import annotations
 
+import json
+
 import pytest
 
-from conftest import CUSTOM_MIME_FILE
+from conftest import CUSTOM_MIME_FILE, FLOW_FILE
 
 ARCHIVED, STRUCTURED, UNSTRUCTURED, UNHANDLED = (
     "Archived Data", "Structured Data", "Unstructured Data", "Unhandled Data Types")
@@ -15,6 +17,11 @@ CUSTOM_TYPE = "application/example-manifest-package+zip"
 ARCHIVE_TYPES = ["application/zip", "application/x-tar", "application/gzip"]
 STRUCTURED_TYPES = ["application/json", "application/xml", "text/csv", r"application/example-manifest-package\+zip"]
 UNSTRUCTURED_TYPES = ["application/pdf", "text/plain"]
+
+# Shipped default of custom-mime-type-definitions: an inline, empty Tika configuration.
+SHIPPED_CUSTOM_DEFINITIONS = next(
+    p["value"] for p in json.loads(FLOW_FILE.read_text())["parameterContexts"]["mime-types"]["parameters"]
+    if p["name"] == "custom-mime-type-definitions")
 
 
 def params(archive=ARCHIVE_TYPES, structured=STRUCTURED_TYPES, unstructured=UNSTRUCTURED_TYPES,
@@ -69,12 +76,9 @@ SCENARIOS = {
         params(structured=[t.replace("\\+", "+") for t in STRUCTURED_TYPES]),
         {**DEFAULT_ROUTES, "manifest.zip": {UNHANDLED}},
     ),
-    # Without the custom definitions the manifest package is just a ZIP.
-    # Currently fails: IdentifyMimeType uses config-strategy "Merge", which NiFi only accepts
-    # with a non-blank "Custom MIME Configuration", so the group is invalid when the
-    # custom-mime-type-definitions parameter is left at its shipped default of "".
+    # With the shipped default (no custom definitions) the manifest package is just a ZIP.
     "no-custom-definitions": (
-        params(custom=""),
+        params(custom=SHIPPED_CUSTOM_DEFINITIONS),
         {**DEFAULT_ROUTES, "manifest.zip": {ARCHIVED}},
     ),
     # RouteOnAttribute "Route to Property name" clones to every matching output.
@@ -89,10 +93,8 @@ SCENARIOS = {
     ),
 }
 
-KNOWN_FAILURES = {
-    "no-custom-definitions": "IdentifyMimeType is invalid when custom-mime-type-definitions is empty "
-                             "(config-strategy Merge requires a Custom MIME Configuration)",
-}
+# Scenarios expected to fail until a linked issue is fixed: {scenario: reason}.
+KNOWN_FAILURES: dict[str, str] = {}
 
 
 def _mark(scenario: str, *values):
