@@ -1,4 +1,4 @@
-# route-on-mime-type
+# RouteOnMimeType
 Process Group that routes data to one of four outputs based on the MIME type of the data. This router can use custom MIME type definitions for routing decisions.
 
 This Process Group is designed to route data to systems capable of handling "structured data" (e.g., fixed format messages of some type), "unstructured data" (typically human generated content in common office formats such as PDF). It has a separate output for archives to allow for more complex handling of archives that may contain a mixture of structured and unstructured data or need more complex inspection to determine how to route the archive.
@@ -68,16 +68,16 @@ The [`tests`](tests) directory contains an end-to-end test suite that imports th
 Run locally (requires Python 3.10+ and either Podman or Docker; Podman is used when present, set `CONTAINER_ENGINE=docker` to override):
 
 ```sh
-route-on-mime-type/tests/run-tests.sh 2.5.0    # the NiFi version this flow was exported from
-route-on-mime-type/tests/run-tests.sh latest   # the newest NiFi 2.x release
-route-on-mime-type/tests/run-tests.sh both     # default
+RouteOnMimeType/tests/run-tests.sh 2.5.0    # the NiFi version this flow was exported from
+RouteOnMimeType/tests/run-tests.sh latest   # the newest NiFi 2.x release
+RouteOnMimeType/tests/run-tests.sh both     # default
 ```
 
 Resolving `latest` queries Docker Hub with Python's default (strict) certificate checks. Behind a TLS-inspecting proxy, set `SSL_CERT_FILE` to a PEM bundle containing the proxy's CA certificates.
 
 Extra arguments are passed to `pytest`, e.g. `run-tests.sh 2.5.0 -k unescaped-plus`. To run against an existing NiFi instead, set `NIFI_URL`, `NIFI_USERNAME`, and `NIFI_PASSWORD` and run `pytest` in `tests`. That instance must not already have a `mime-types` parameter context, and it must be able to read the input and custom MIME type files (see `tests/conftest.py`).
 
-The [GitHub Action](../.github/workflows/route-on-mime-type.yml) runs the suite against NiFi 2.5.0 and the latest 2.x release, with both Podman and Docker, on pull requests and on pushes to `main` and `release*` branches that change this directory, and once a week.
+The [GitHub Action](../.github/workflows/RouteOnMimeType.yml) runs the suite against NiFi 2.5.0 and the latest 2.x release, with both Podman and Docker, on pull requests and on pushes to `main` and `release*` branches that change this directory, and once a week.
 
 ## Support and Warranty
 This software is provided "as is" under the Apache 2.0 License without warranty of any kind. This is a community contribution and is not officially supported by Everfox. For questions, please open a GitHub issue.

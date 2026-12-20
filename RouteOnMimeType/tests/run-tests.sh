@@ -2,7 +2,7 @@
 # Copyright 2025 Everfox
 # Licensed under the Apache License, Version 2.0 (see LICENSE.txt)
 #
-# Run the route-on-mime-type test suite locally in a throwaway NiFi container.
+# Run the RouteOnMimeType test suite locally in a throwaway NiFi container.
 #
 #   ./run-tests.sh [2.5.0|latest|both|<2.x.y>] [extra pytest args...]
 #

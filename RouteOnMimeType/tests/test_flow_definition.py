@@ -1,6 +1,6 @@
 # Copyright 2025 Everfox
 # Licensed under the Apache License, Version 2.0 (see LICENSE.txt)
-"""Static checks on route-on-mime-type.json; no NiFi instance required."""
+"""Static checks on RouteOnMimeType.json; no NiFi instance required."""
 from __future__ import annotations
 
 import json
@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-FLOW_FILE = Path(__file__).resolve().parent.parent / "route-on-mime-type.json"
+FLOW_FILE = Path(__file__).resolve().parent.parent / "RouteOnMimeType.json"
 OUTPUT_PORTS = {"Archived Data", "Structured Data", "Unstructured Data", "Unhandled Data Types"}
 PARAMETERS = {"archive-mime-types", "structured-mime-types", "unstructured-mime-types", "custom-mime-type-definitions"}
 ROUTES = {"Archives": "Archived Data", "Structured": "Structured Data",
