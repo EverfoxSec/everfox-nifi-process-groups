@@ -63,6 +63,7 @@ cmd_start() {
         -p "${NIFI_PORT}:8443" \
         -e "SINGLE_USER_CREDENTIALS_USERNAME=${NIFI_USERNAME}" \
         -e "SINGLE_USER_CREDENTIALS_PASSWORD=${NIFI_PASSWORD}" \
+        -e "NIFI_WEB_HTTPS_HOST=0.0.0.0" \
         -e "NIFI_WEB_PROXY_HOST=localhost:${NIFI_PORT},127.0.0.1:${NIFI_PORT}" \
         -v "${INPUT_DIR}:/opt/test/input:ro,z" \
         -v "${CUSTOM_MIME_FILE}:/opt/test/custom-mime-types.xml:ro,z" \
