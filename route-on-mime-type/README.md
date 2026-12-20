@@ -62,5 +62,24 @@ If routing files with this definition as "structured" files, the MIME type `appl
 
 Note that using such matching for ZIP archive contents means the file name being matched must be the first file added to the archive.
 
+## Testing
+The [`tests`](tests) directory contains an end-to-end test suite that imports this Process Group into a throwaway NiFi container, feeds it generated sample files, and checks which output port each file reaches.
+
+Run locally (requires Python 3.10+ and either Podman or Docker; Podman is used when present, set `CONTAINER_ENGINE=docker` to override):
+
+```sh
+route-on-mime-type/tests/run-tests.sh 2.5.0    # the NiFi version this flow was exported from
+route-on-mime-type/tests/run-tests.sh latest   # the newest NiFi 2.x release
+route-on-mime-type/tests/run-tests.sh both     # default
+```
+
+Resolving `latest` queries Docker Hub with Python's default (strict) certificate checks. Behind a TLS-inspecting proxy, set `SSL_CERT_FILE` to a PEM bundle containing the proxy's CA certificates.
+
+Extra arguments are passed to `pytest`, e.g. `run-tests.sh 2.5.0 -k unescaped-plus`. To run against an existing NiFi instead, set `NIFI_URL`, `NIFI_USERNAME`, and `NIFI_PASSWORD` and run `pytest` in `tests`. That instance must not already have a `mime-types` parameter context, and it must be able to read the input and custom MIME type files (see `tests/conftest.py`).
+
+The [GitHub Action](../.github/workflows/route-on-mime-type.yml) runs the suite against NiFi 2.5.0 and the latest 2.x release, with both Podman and Docker, on pull requests and on pushes to `main` and `release*` branches that change this directory, and once a week.
+
+Known issue: when `custom-mime-type-definitions` is empty, `IdentifyMimeType` is invalid because its `Merge` configuration strategy requires a custom MIME configuration. The `no-custom-definitions` test scenario is marked as an expected failure until this is fixed.
+
 ## Support and Warranty
 This software is provided "as is" under the Apache 2.0 License without warranty of any kind. This is a community contribution and is not officially supported by Everfox. For questions, please open a GitHub issue.

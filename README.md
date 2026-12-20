@@ -1,4 +1,6 @@
 # everfox-nifi-process-groups
+[![route-on-mime-type tests](https://github.com/EverfoxSec/everfox-nifi-process-groups/actions/workflows/route-on-mime-type.yml/badge.svg)](https://github.com/EverfoxSec/everfox-nifi-process-groups/actions/workflows/route-on-mime-type.yml)
+
 Nifi Process Groups from Everfox
 
 ## Process Groups
